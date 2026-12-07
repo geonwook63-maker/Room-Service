@@ -22,10 +22,8 @@ body {
 .decor { position: absolute; font-size: 28px; color: #4a4f66; top: 30px; transform: translateX(-50%); }
 .divider { position: absolute; bottom: 60px; top: 0; width: 8px; background: #23263a; }
 .label { position: absolute; top: 12px; font-size: 12px; color: #5a607a; }
-.door { width: 72px; height: 175px; background: #3b2c20; border: 3px solid #1c140d; position: relative; }
+.door { width: 72px; height: 175px; background: #3b2c20; border: 3px solid #1c140d; }
 .door::after { content: ""; position: absolute; right: 8px; top: 85px; width: 6px; height: 6px; background: #c8a24a; }
-.door .num { position: absolute; top: 8px; left: 0; right: 0; color: #c8a24a; }
-.door.hot { outline: 2px solid #5b6b8a; }
 .ev { width: 80px; height: 175px; background: #3a3f4c; border: 3px solid #1d2028; }
 .ev span { display: block; margin-top: 70px; color: #9aa3bf; }
 .pc { width: 60px; height: 60px; background: #1a2b3a; border: 3px solid #0b141c; color: #6fd4ff; line-height: 54px; }
@@ -68,13 +66,13 @@ button:hover, button:focus-visible { background: #343954; outline: none; }
 .door, .ev, .pc, .desk, .light, .ext, .staff, .guard, .player { background-repeat: no-repeat; background-size: 100% 100%; border: 0; }
 .door { background-image: url(assets/door.png); }
 .door::after { display: none; }
-.door .num { top: 10px; color: #e6c872; font-size: 13px; }
+.door-plate { position: absolute; top: 9px; left: 15px; width: 42px; height: 21px; line-height: 21px; color: #e6c872; font-size: 12px; }
 .ev { background-image: url(assets/ev.png); }
 .pc { background-image: url(assets/pc.png); }
 .desk { background-image: url(assets/desk.png); }
 .light { background-image: url(assets/light.png); }
 .ext { background-image: url(assets/ext.png); }
-.staff, .guard, .player { width: 28px; height: 84px; }
+.staff, .guard, .player { width: 28px; height: 84px; background-color: transparent; }
 .staff { background-image: url(assets/staff.png); }
 .guard { background-image: url(assets/guard.png); }
 .player { background-image: url(assets/player.png); }

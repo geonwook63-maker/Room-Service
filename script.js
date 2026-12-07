@@ -88,27 +88,29 @@ function build() {
     world.appendChild(el(cls, x, w, html));
     if (use) state.objs.push({ x, label, use });
   };
+  const addDoor = (x, name, label, use) =>
+    add('obj door', x, 72, `<span class="door-plate">${name}</span>`, label, use);
   world.insertAdjacentHTML('beforeend', '<div class="wall"></div><div class="ground"></div>');
 
   if (state.scene === 'office') {
     state.W = 500;
     $('#loc').textContent = '사무실';
     add('obj pc', 150, 60, '', 'PC 게시판 확인', openPC);
-    add('obj ev', 440, 80, '<span>출입문</span>', '프런트로 나가기', () => { load('front', 300); say('프런트다.'); });
+    addDoor(440, '사무실', '프런트로 나가기', () => { load('front', 300); say('프런트다.'); });
   } else if (state.scene === 'front') {
     state.W = 1000;
     $('#loc').textContent = '프런트';
-    add('obj ev', 60, 80, '<span>EV홀 ◀</span>', 'EV 홀로 (좌측)', () => enterEV(90));
-    add('obj ev', 300, 80, '<span>사무실</span>', '사무실로 들어가기', () => { load('office', 400); say('사무실이다.'); });
+    addDoor(60, 'EV', 'EV 홀로 (좌측)', () => enterEV(90));
+    addDoor(300, '사무실', '사무실로 들어가기', () => { load('office', 400); say('사무실이다.'); });
     add('obj desk', 640, 120, '');
     add('obj staff', 640, 28, '', '프런트 직원과 대화', talk);
-    add('obj ev', 940, 80, '<span>▶ EV홀</span>', 'EV 홀로 (우측)', () => enterEV(610));
+    addDoor(940, 'EV', 'EV 홀로 (우측)', () => enterEV(610));
   } else if (state.scene === 'evhall') {
     state.W = 700;
     $('#loc').textContent = 'EV 홀';
-    add('obj ev', 50, 80, '<span>프런트</span>', '프런트로 (좌측)', () => toFront(100));
+    addDoor(50, '프런트', '프런트로 (좌측)', () => toFront(100));
     add('obj ev', 350, 80, '<span>EV</span>', '엘리베이터 (층 선택)', ev);
-    add('obj ev', 650, 80, '<span>프런트</span>', '프런트로 (우측)', () => toFront(900));
+    addDoor(650, '프런트', '프런트로 (우측)', () => toFront(900));
   } else {
     state.W = 1560;
     const f = state.floor;
@@ -117,8 +119,7 @@ function build() {
     for (let n = 1; n <= 10; n++) {
       const x = n <= 5 ? 100 + (n - 1) * 130 : 940 + (n - 6) * 130;
       const room = f * 100 + n;
-      const hot = o.doors[room] ? '' : '';
-      add('obj door' + hot, x, 72, `<div class="num">${room}</div>`, room + '호 문 앞', () => door(room));
+      addDoor(x, room, room + '호 문 앞', () => door(room));
     }
     add('obj ev', 780, 80, '<span>EV</span>', 'EV 홀로 돌아가기', () => enterEV(350));
     if (o.light && o.light.floor === f) {
@@ -126,7 +127,7 @@ function build() {
     } else {
       add('obj light', 300, 50, '', '조명 조사', () => say('형광등이 윙 소리를 낸다. 평범한 조명이다.'));
     }
-    add('obj ext', 1200, 22, '', '소화기 조사', () => say('평범한 소화기다.'));
+    add('obj ext', 1265, 22, '', '소화기 조사', () => say('평범한 소화기다.'));
     if (o.guard && o.guard.floor === f) {
       add('obj guard', 860, 28, '', '보안 직원과 대화', () => panel(`<p>${o.guard.text}</p>`, [['닫기', closePanel]]));
     }
