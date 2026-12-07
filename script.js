@@ -50,7 +50,7 @@ const ORDERS = [
 
 /* ---------- 상태 ---------- */
 const state = {
-  started: false, lock: true, scene: 'office', floor: null, x: 60, W: 1000,
+  started: false, lock: true, scene: 'office', floor: null, x: 100, W: 500,
   oi: 0, seen: false, talk: 0, visited: [], steps: {}, deaths: {}, objs: []
 };
 const cur = () => ORDERS[state.oi];
@@ -91,14 +91,24 @@ function build() {
   world.insertAdjacentHTML('beforeend', '<div class="wall"></div><div class="ground"></div>');
 
   if (state.scene === 'office') {
+    state.W = 500;
+    $('#loc').textContent = '사무실';
+    add('obj pc', 150, 60, 'PC', 'PC 게시판 확인', openPC);
+    add('obj ev', 440, 80, '<span>출입문</span>', '프런트로 나가기', () => { load('front', 300); say('프런트다.'); });
+  } else if (state.scene === 'front') {
     state.W = 1000;
-    $('#loc').textContent = '사무실 / 프런트';
-    world.insertAdjacentHTML('beforeend', '<span class="label" style="left:30px">사무실</span><span class="label" style="left:420px">프런트</span>');
-    world.appendChild(el('divider', 360, 8));
-    add('obj pc', 120, 60, 'PC', 'PC 게시판 확인', openPC);
-    add('obj desk', 560, 120, '');
-    add('obj staff', 560, 28, '', '프런트 직원과 대화', talk);
-    add('obj ev', 900, 80, '<span>EV</span>', 'EV 홀로 이동', ev);
+    $('#loc').textContent = '프런트';
+    add('obj ev', 60, 80, '<span>EV홀 ◀</span>', 'EV 홀로 (좌측)', () => enterEV(90));
+    add('obj ev', 300, 80, '<span>사무실</span>', '사무실로 들어가기', () => { load('office', 400); say('사무실이다.'); });
+    add('obj desk', 640, 120, '');
+    add('obj staff', 640, 28, '', '프런트 직원과 대화', talk);
+    add('obj ev', 940, 80, '<span>▶ EV홀</span>', 'EV 홀로 (우측)', () => enterEV(610));
+  } else if (state.scene === 'evhall') {
+    state.W = 700;
+    $('#loc').textContent = 'EV 홀';
+    add('obj ev', 50, 80, '<span>프런트</span>', '프런트로 (좌측)', () => toFront(100));
+    add('obj ev', 350, 80, '<span>EV</span>', '엘리베이터 (층 선택)', ev);
+    add('obj ev', 650, 80, '<span>프런트</span>', '프런트로 (우측)', () => toFront(900));
   } else {
     state.W = 1560;
     const f = state.floor;
@@ -110,7 +120,7 @@ function build() {
       const hot = o.doors[room] ? '' : '';
       add('obj door' + hot, x, 72, `<div class="num">${room}</div>`, room + '호 문 앞', () => door(room));
     }
-    add('obj ev', 780, 80, '<span>EV</span>', 'EV 홀로 돌아가기', ev);
+    add('obj ev', 780, 80, '<span>EV</span>', 'EV 홀로 돌아가기', () => enterEV(350));
     if (o.light && o.light.floor === f) {
       add('obj light flick', o.light.x, 50, '', '깜빡이는 조명 조사', () => say(o.light.text));
     } else {
@@ -151,11 +161,11 @@ function talk() {
   state.talk++;
   panel(`<p>${line}</p>`, [['닫기', closePanel]]);
 }
+function enterEV(x) { state.floor = null; load('evhall', x); say('EV 홀이다.'); }
 function ev() {
-  if (!state.seen) { say('먼저 PC에서 오더를 확인하자.'); return; }
-  panel('<p>EV 홀. 이동할 층을 선택한다.</p>', [
+  if (!state.seen) { say('먼저 사무실 PC에서 오더를 확인하자.'); return; }
+  panel('<p>엘리베이터. 이동할 층을 선택한다.</p>', [
     ...[1, 2, 3].map(f => [f + '층', () => goFloor(f)]),
-    ['프런트로 돌아가기', toFront],
     ['닫기', closePanel]
   ]);
 }
@@ -164,11 +174,10 @@ function goFloor(f) {
   closePanel(); state.floor = f; load('hall', 780);
   say(f + '층에 도착했다.');
 }
-function toFront() {
+function toFront(x) {
   const fd = cur().frontDeath;
   if (fd && state.visited.includes(fd.floor) && !state.visited.includes(fd.until)) { die(fd.text); return; }
-  closePanel(); state.floor = null; load('office', 880);
-  say('프런트로 돌아왔다.');
+  load('front', x); say('프런트에 도착했다.');
 }
 
 /* ---------- 문 앞 절차 ---------- */
@@ -206,7 +215,7 @@ function die(text) {
 }
 function resetOrder() {
   state.seen = false; state.talk = 0; state.visited = []; state.steps = {}; state.floor = null;
-  load('office', 60);
+  load('office', 100);
 }
 function win(text) {
   panel(`<p class="ok">${text}</p>`, [['사무실로 복귀', () => {
