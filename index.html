@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Service</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <div id="hud">
+    <span id="loc"></span>
+    <span id="order"></span>
+    <span id="clock"></span>
+  </div>
+  <div id="view">
+    <div id="world"></div>
+    <div id="prompt"></div>
+    <div id="panel" class="hidden"></div>
+  </div>
+  <div id="msg">&nbsp;</div>
+  <div id="help">← → 이동 · Space 상호작용</div>
+  <div id="touch">
+    <button data-k="ArrowLeft">◀</button>
+    <button data-k="Space">조사</button>
+    <button data-k="ArrowRight">▶</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
