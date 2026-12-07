@@ -26,7 +26,7 @@ body {
 .door::after { content: ""; position: absolute; right: 8px; top: 85px; width: 6px; height: 6px; background: #c8a24a; }
 .ev { width: 80px; height: 175px; background: #3a3f4c; border: 3px solid #1d2028; }
 .ev span { display: block; margin-top: 70px; color: #9aa3bf; }
-.pc { width: 60px; height: 60px; background: #1a2b3a; border: 3px solid #0b141c; color: #6fd4ff; line-height: 54px; }
+.pc { width: 60px; height: 60px; bottom: 100%; left: 50%; transform: translateX(-50%); }
 .staff, .guard { width: 28px; height: 70px; background: #8d6d6d; }
 .guard { background: #4a6a54; }
 .staff::before, .guard::before { content: ""; position: absolute; left: 4px; top: -18px; width: 20px; height: 20px; background: #c9ad98; }
