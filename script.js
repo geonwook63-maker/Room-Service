@@ -93,7 +93,7 @@ function build() {
   if (state.scene === 'office') {
     state.W = 500;
     $('#loc').textContent = '사무실';
-    add('obj pc', 150, 60, 'PC', 'PC 게시판 확인', openPC);
+    add('obj pc', 150, 60, '', 'PC 게시판 확인', openPC);
     add('obj ev', 440, 80, '<span>출입문</span>', '프런트로 나가기', () => { load('front', 300); say('프런트다.'); });
   } else if (state.scene === 'front') {
     state.W = 1000;

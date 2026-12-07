@@ -61,3 +61,21 @@ button:hover, button:focus-visible { background: #343954; outline: none; }
 #touch button { flex: 1; padding: 14px; }
 @media (pointer: coarse) { #touch { display: flex; } }
 @media (prefers-reduced-motion: reduce) { .light.flick, #game.flash #view { animation: none; } }
+
+/* ===== 이미지 에셋 (assets/*.png, 같은 파일명으로 교체 가능) ===== */
+#world .wall { background: #12141c url(assets/wall.png) 0 0 / 60px 60px repeat; }
+#world .ground { background: #1b1d27 url(assets/floor.png) 0 0 / 64px 64px repeat; }
+.door, .ev, .pc, .desk, .light, .ext, .staff, .guard, .player { background-repeat: no-repeat; background-size: 100% 100%; border: 0; }
+.door { background-image: url(assets/door.png); }
+.door::after { display: none; }
+.door .num { top: 10px; color: #e6c872; font-size: 13px; }
+.ev { background-image: url(assets/ev.png); }
+.pc { background-image: url(assets/pc.png); }
+.desk { background-image: url(assets/desk.png); }
+.light { background-image: url(assets/light.png); }
+.ext { background-image: url(assets/ext.png); }
+.staff, .guard, .player { width: 28px; height: 84px; }
+.staff { background-image: url(assets/staff.png); }
+.guard { background-image: url(assets/guard.png); }
+.player { background-image: url(assets/player.png); }
+.staff::before, .guard::before, .player::before { display: none; }
