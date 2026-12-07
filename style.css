@@ -4,18 +4,18 @@ body {
   font-family: "DotGothic16", "Malgun Gothic", "Apple SD Gothic Neo", monospace;
   display: flex; justify-content: center;
 }
-#game { width: 960px; max-width: 100%; }
+#game { width: 1280px; max-width: 100%; }
 #hud {
   display: flex; justify-content: space-between; gap: 12px;
-  padding: 8px 12px; background: #11131a; border: 2px solid #2a2d3a; border-bottom: 0;
-  font-size: 14px;
+  padding: 10px 14px; background: #11131a; border: 2px solid #2a2d3a; border-bottom: 0;
+  font-size: 17px;
 }
 #order { color: #e0b862; flex: 1; text-align: center; }
 #view {
-  position: relative; height: 340px; overflow: hidden;
+  position: relative; height: clamp(340px, 66vh, 680px); overflow: hidden;
   border: 2px solid #2a2d3a; background: #0d0f15; image-rendering: pixelated;
 }
-#world { position: absolute; top: 0; left: 0; height: 100%; }
+#world { position: absolute; top: 0; left: 0; height: 340px; transform-origin: 0 0; }
 #world .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: #1b1d27; border-top: 4px solid #2c2f3d; }
 #world .wall { position: absolute; top: 0; bottom: 60px; left: 0; right: 0; background: repeating-linear-gradient(90deg, #12141c 0 118px, #0f1117 118px 120px); }
 .obj { position: absolute; bottom: 60px; text-align: center; font-size: 12px; }
@@ -39,18 +39,18 @@ body {
 .ext { width: 22px; height: 46px; background: #8a2a2a; border: 2px solid #3a1010; }
 .player { position: absolute; bottom: 60px; width: 28px; height: 64px; background: #6b8cae; z-index: 5; }
 .player::before { content: ""; position: absolute; left: 4px; top: -18px; width: 20px; height: 20px; background: #d9b99a; }
-#prompt { position: absolute; z-index: 6; font-size: 12px; padding: 2px 6px; background: #000c; border: 1px solid #5b6b8a; transform: translateX(-50%); display: none; white-space: nowrap; }
-#msg { min-height: 52px; padding: 10px 12px; background: #11131a; border: 2px solid #2a2d3a; border-top: 0; font-size: 15px; line-height: 1.5; }
+#prompt { position: absolute; z-index: 6; font-size: 15px; padding: 2px 6px; background: #000c; border: 1px solid #5b6b8a; transform: translateX(-50%); display: none; white-space: nowrap; }
+#msg { min-height: 60px; padding: 12px 14px; background: #11131a; border: 2px solid #2a2d3a; border-top: 0; font-size: 18px; line-height: 1.5; }
 #help { padding: 6px 2px; font-size: 12px; color: #6b7088; }
 #panel { position: absolute; inset: 0; z-index: 10; background: #000b; display: flex; align-items: center; justify-content: center; padding: 12px; }
 #panel.hidden { display: none; }
-.box { background: #14161e; border: 2px solid #3b3f55; padding: 18px; width: 100%; max-width: 520px; max-height: 100%; overflow: auto; line-height: 1.6; font-size: 15px; white-space: pre-line; }
+.box { background: #14161e; border: 2px solid #3b3f55; padding: 24px; width: 100%; max-width: 640px; max-height: 100%; overflow: auto; line-height: 1.7; font-size: 18px; white-space: pre-line; }
 .box h2, .box h3 { margin: 0 0 8px; }
 .box pre { margin: 0 0 10px; font-family: inherit; }
 .sign { background: #d8d1ba; color: #20201c; padding: 12px; margin: 8px 0 12px; text-align: center; border: 2px solid #8a8368; }
 #pmsg { min-height: 24px; color: #e0b862; margin-bottom: 8px; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-button { font: inherit; background: #23263a; color: #d9d5c7; border: 2px solid #4a4f6a; padding: 8px 12px; cursor: pointer; }
+button { font: inherit; font-size: 16px; background: #23263a; color: #d9d5c7; border: 2px solid #4a4f6a; padding: 8px 12px; cursor: pointer; }
 button:hover, button:focus-visible { background: #343954; outline: none; }
 .dead { color: #d23b3b; }
 .ok { color: #8fd18f; }

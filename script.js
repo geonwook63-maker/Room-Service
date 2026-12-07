@@ -249,13 +249,14 @@ function tick() {
     const d = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0);
     state.x = Math.max(30, Math.min(state.W - 30, state.x + d * 3.4));
   }
-  const view = $('#view'), vw = view.clientWidth;
+  const view = $('#view'), sc = view.clientHeight / 340, vw = view.clientWidth / sc;
   const cam = Math.max(0, Math.min(state.W - vw, state.x - vw / 2));
-  $('#world').style.width = state.W + 'px';
-  $('#world').style.transform = `translateX(${-cam}px)`;
+  const w = $('#world');
+  w.style.width = state.W + 'px';
+  w.style.transform = `scale(${sc}) translateX(${-cam}px)`;
   const p = $('#player'); if (p) p.style.left = (state.x - 14) + 'px';
   const n = state.started && !state.lock ? nearest() : null, pr = $('#prompt');
-  if (n) { pr.style.display = 'block'; pr.textContent = '[Space] ' + n.label; pr.style.left = (state.x - cam) + 'px'; pr.style.top = '70px'; }
+  if (n) { pr.style.display = 'block'; pr.textContent = '[Space] ' + n.label; pr.style.left = ((state.x - cam) * sc) + 'px'; pr.style.top = (70 * sc) + 'px'; }
   else pr.style.display = 'none';
   requestAnimationFrame(tick);
 }
